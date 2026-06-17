@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    /* iOS grouped-background feel */
+    @apply bg-[#f2f2f7] font-sans text-gray-900 antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+  select.input {
+    @apply pr-9;
+  }
+}
+
+@layer components {
+  /* ---- Buttons (iOS: bold, rounded, generous touch target) ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[15px] font-semibold
+           transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+           focus-visible:ring-brand-500 active:scale-[0.97] active:opacity-90
+           disabled:pointer-events-none disabled:opacity-40;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-sm {
+    @apply gap-1.5 rounded-lg px-3 py-1.5 text-[13px];
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply btn border border-gray-200 bg-white text-gray-800 hover:bg-gray-50;
+  }
+  .btn-tinted {
+    @apply btn bg-brand-50 text-brand-700 hover:bg-brand-100;
+  }
+  .btn-ghost {
+    @apply btn text-brand-700 hover:bg-brand-50;
+  }
+  .btn-danger {
+    @apply btn bg-red-500 text-white hover:bg-red-600;
+  }
+  .btn-danger-outline {
+    @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50;
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    @apply rounded-2xl bg-white p-5 shadow-card;
+  }
+  .card-pad-0 {
+    @apply overflow-hidden rounded-2xl bg-white shadow-card;
+  }
+  .section-title {
+    @apply text-[15px] font-semibold text-gray-900;
+  }
+
+  /* ---- iOS grouped inset list ---- */
+  .list {
+    @apply overflow-hidden rounded-2xl bg-white shadow-card;
+  }
+  .list-row {
+    @apply flex min-h-[52px] w-full items-center gap-3 px-4 py-2.5 text-left;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .list-row + .list-row {
+    @apply border-t border-gray-100;
+  }
+  a.list-row:active,
+  button.list-row:active {
+    @apply bg-gray-50;
+  }
+  .list-icon {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] text-white;
+  }
+  /* iOS grouped section header / footer */
+  .group-header {
+    @apply px-4 pb-1.5 pt-1 text-xs font-medium uppercase tracking-wide text-gray-400;
+  }
+  .group-footer {
+    @apply px-4 pt-1.5 text-xs text-gray-400;
+  }
+
+  /* ---- Forms (iOS) ---- */
+  .input {
+    @apply w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-[15px] text-gray-900
+           placeholder:text-gray-400 transition focus:border-brand-500 focus:outline-none
+           focus:ring-2 focus:ring-brand-500/25;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-gray-600;
+  }
+  .hint {
+    @apply mt-1 text-[12px] text-gray-400;
+  }
+
+  /* ---- Badges / status pills ---- */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold;
+  }
+
+  /* ---- Segmented control (iOS) ---- */
+  .segmented {
+    @apply inline-flex rounded-[10px] bg-gray-100 p-0.5;
+  }
+  .segmented-item {
+    @apply rounded-lg px-3.5 py-1.5 text-[14px] font-medium text-gray-500 transition-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .segmented-item-active {
+    @apply bg-white text-gray-900 shadow-sm;
+  }
+
+  /* ---- Tables (desktop) ---- */
+  .table {
+    @apply w-full text-sm;
+  }
+  .table thead th {
+    @apply whitespace-nowrap bg-gray-50/80 px-4 py-3 text-left text-xs font-semibold uppercase
+           tracking-wide text-gray-500;
+  }
+  .table tbody td {
+    @apply px-4 py-3 align-middle text-gray-700;
+  }
+  .table tbody tr {
+    @apply border-t border-gray-100 transition-colors hover:bg-gray-50/70;
+  }
+
+  /* ---- Skeleton ---- */
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-gray-200/70;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0.6) 40%,
+      rgba(255, 255, 255, 0.6) 60%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+@layer utilities {
+  .page-enter {
+    animation: fade-in 0.25s ease-out;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .tap {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  /* Hairline separator that matches iOS density */
+  .hairline {
+    @apply border-gray-200/70;
+  }
+}

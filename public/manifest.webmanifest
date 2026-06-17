@@ -1,0 +1,20 @@
+{
+  "name": "Chilimba Digital",
+  "short_name": "Chilimba",
+  "description": "Record-keeping and coordination for rotating savings groups (chilimba / chama / ROSCA).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f9fafb",
+  "theme_color": "#198047",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
